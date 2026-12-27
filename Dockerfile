@@ -1,7 +1,11 @@
 FROM rust:1-bookworm AS builder
 WORKDIR /src
-COPY source.zip.b64 /tmp/source.zip.b64
-RUN apt-get update && apt-get install -y --no-install-recommends unzip     && base64 -d /tmp/source.zip.b64 > /tmp/source.zip     && unzip -q /tmp/source.zip -d /src     && rm -f /tmp/source.zip /tmp/source.zip.b64     && rm -rf /var/lib/apt/lists/*
+COPY NEX-INTELLIGENCE-RUST.zip /tmp/project.zip
+RUN apt-get update && apt-get install -y --no-install-recommends unzip \
+    && unzip -t /tmp/project.zip \
+    && unzip -q /tmp/project.zip -d /src \
+    && rm -f /tmp/project.zip \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /src/nex-intelligence
 RUN cargo build --release
 
